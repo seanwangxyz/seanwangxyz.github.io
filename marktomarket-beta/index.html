@@ -2223,6 +2223,41 @@ html.reduced .lob-inv { animation: none; }
 @keyframes ruSweep { from { background-position: 130% 0; } to { background-position: -40% 0; } }
 html.reduced .ru-badge::after { display: none; }
 
+/* ---- calls and Do Not Disturb (30 Nov) ---- */
+.dnd-sw { display: inline-flex; align-items: center; gap: 6px; }
+.dnd-sw .dnd-ico { display: inline-grid; place-items: center; width: 18px; height: 18px; }
+.dnd-sw .dnd-ico svg { width: 18px; height: 18px; }
+.dnd-sw .dnd-x { opacity: 0; transition: opacity 0.15s; }
+.dnd-sw.on { color: var(--gold, #F5B83D); border-color: color-mix(in srgb, var(--gold, #F5B83D) 55%, var(--line-2)) !important; }
+.dnd-sw.on .dnd-x { opacity: 1; }
+.btn.dnd-sw { padding: 6px 12px; font-size: 13px; }
+.lob-top .lob-dnd { margin-left: auto; }
+.ac-dnd { white-space: nowrap; }
+.lob-lfg { width: 100%; margin: 0 0 12px; }
+.lob-askb { white-space: nowrap; }
+.lob-dot.call { background: var(--up); box-shadow: 0 0 0 3px color-mix(in srgb, var(--up) 30%, transparent); animation: lobPulse 1.6s ease-in-out infinite; }
+@keyframes lobPulse { 50% { box-shadow: 0 0 0 6px transparent; } }
+@media (prefers-reduced-motion: reduce) { .lob-dot.call { animation: none; } }
+.lob-p.dnd small { color: var(--text-3); }
+.lob-joinb { min-width: 64px; }
+.lob-m.q { border-left: 3px solid var(--accent-2, var(--up)); padding-left: 9px; }
+.lob-qtag { font: 600 10.5px var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-2, var(--up)); border: 1px solid currentColor; border-radius: 6px; padding: 0 5px; }
+.lob-ans { font-weight: 700; }
+.lob-re { margin: 3px 0 0; font: 12.5px/1.35 var(--f-ui); color: var(--text-3); }
+.lob-reply { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; background: var(--panel-2, var(--panel)); border: 1px dashed var(--line-2); font: 13px var(--f-ui); color: var(--text-2); }
+.lob-reply[hidden] { display: none; }
+.lob-call.game { border-color: color-mix(in srgb, var(--up) 60%, var(--line-2)); }
+.lob-call.ask { border-color: color-mix(in srgb, var(--accent-2, var(--up)) 60%, var(--line-2)); }
+.lob-call-q { margin: -4px 0 10px; padding: 6px 10px; border-left: 3px solid var(--accent-2, var(--up)); font: 14px/1.4 var(--f-ui); color: var(--text); background: var(--panel-2, transparent); border-radius: 0 6px 6px 0; overflow-wrap: anywhere; }
+.lob-call .lob-inv-b { flex-wrap: wrap; }
+.lob-call-dnd { margin-left: auto; font-size: 12.5px !important; }
+@media (max-width: 560px) { .lob-row { flex-wrap: wrap; } .lob-row .lob-in { flex: 1 1 100%; } .ac-dnd .dnd-l { display: none; } }
+/* 30 Nov: cards sit bottom right, above the ticker, so they never cover the title's buttons or the top bar */
+.lob-invs { top: auto; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); left: auto; right: calc(16px + env(safe-area-inset-right, 0px)); transform: none; }
+@media (max-width: 560px) { .lob-invs { right: 12px; left: 12px; width: auto; } }
+.lob-invb:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (max-width: 560px) { .lob-dnd .dnd-l { display: none; } .lob-dnd { padding: 6px 9px !important; } }
+
 /* ---- light theme, automatic layer (theme_light.py; regenerated every build) ---- */
 html[data-m2m-theme="light"] .stage-shade {
   background: linear-gradient(180deg, rgba(248, 247, 245, 0.35) 0%, rgba(248, 247, 245, 0) 22%, rgba(248, 247, 245, 0) 70%, rgba(248, 247, 245, 0.55) 100%);
@@ -2811,6 +2846,10 @@ html[data-m2m-theme="light"] .lob-inv {
 }
 html[data-m2m-theme="light"] .ru-badge::after {
   background: linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(24, 20, 14, 0.166) 50%, rgba(255, 255, 255, 0) 62%);
+}
+html[data-m2m-theme="light"] .dnd-sw.on {
+  color: var(--gold, #A8650F);
+  border-color: color-mix(in srgb, var(--gold, #A8650F) 55%, var(--line-2)) !important;
 }
 
 /* =====================================================================================================
@@ -13762,7 +13801,7 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
   }
 
   // =================================================================== settings follow the account
-  const SYNC = ["desk", "mask", "bets", "clock"];
+  const SYNC = ["desk", "mask", "bets", "clock", "dnd"]; // dnd: the lobby's Do Not Disturb (30 Nov)
   let setT = 0;
   A.settingsChanged = function (s) {
     if (!A.signedIn()) return;
@@ -13791,6 +13830,7 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
     }
     if (typeof ss.bets === "boolean" && ss.bets !== s.bets) { s.bets = ss.bets; changed = true; }
     if (typeof ss.clock === "boolean" && ss.clock !== s.clock) { s.clock = ss.clock; changed = true; }
+    if (typeof ss.dnd === "boolean" && ss.dnd !== !!s.dnd) { s.dnd = ss.dnd; changed = true; setTimeout(() => { try { M2M.lobby.paintDnd(); } catch (e) { /* lobby not loaded */ } }, 0); }
     if (moveQ3) A.settingsChanged(s); // the account now holds this device's lectures (Quiz 3 unless picked)
     if (!changed) return;
     U.store.set("m2m.settings.v2", s);
@@ -13816,6 +13856,7 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
       bar.append(chip);
       if (!A.verified()) bar.append(h("button.btn.ac-verify", { type: "button", dataset: { acct: "verify" } }, "Verify your Rice email"));
       if (M2M.lobby) bar.append(h("button.btn.ac-lobby", { type: "button", dataset: { acct: "lobby" } }, M2M.lobby.badge(), "Study lobby"));
+      if (M2M.lobby && M2M.lobby.dndButton) bar.append(M2M.lobby.dndButton("ac-dnd"));
       bar.append(h("button.btn.btn-quiet.ac-lb", { type: "button", dataset: { acct: "leaderboard" } }, "Leaderboard"));
       // Versus: a Tournaments button while one is open (tpub, read at most once a minute)
       if (A.verified() && M2M.versus) {
@@ -15707,8 +15748,18 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
  *     lobby cleans up; the rules allow deleting only those).
  *   - Read and post: players with a handle. Posting also needs a verified Rice email. Guests are asked to sign in.
  *   - The Desk's Lobby tab: delete any message, mute or unmute a player (a muted player can read, not post), reports.
- * Data (rules in online/database.rules.json): lobby/m/<id> {u,h,x,t}, lobby/last/<uid>, lobby/here/<uid> {h,s,t},
- * lobby/inv/<to>/<from> {h,c,t}, lobby/rep/<msg>/<uid>, lobby/mute/<uid>.
+ * Data (rules in online/database.rules.json): lobby/m/<id> {u,h,x,t,q?,r?}, lobby/last/<uid>, lobby/here/<uid> {h,s,t,d?},
+ * lobby/inv/<to>/<from> {h,c,t}, lobby/rep/<msg>/<uid>, lobby/mute/<uid>, lobby/call/<uid>/<g|q>, lobby/clast/<uid>/<g|q>.
+ *
+ * Calls and Do Not Disturb (30 Nov 2026):
+ *   - "Looking for a game" opens a friend floor and puts out a call (lobby/call/<uid>/g {h,c,t}); "Ask the class" posts a
+ *     question (a message with q) and puts out a call (lobby/call/<uid>/q {h,m,x,t}). One of each per player every
+ *     5 minutes (lobby/clast, enforced by the rules); a call lasts 10 minutes, and a game call ends when the game starts.
+ *   - Other signed-in players who are around, playing solo or training get a card (Join / Answer · Not now), at most one
+ *     a minute, never while a question is open on their screen (it waits), never in an online game or on the lobby
+ *     screen (the lobby shows the calls itself). Plain chat no longer pops up a notice: the badge counts it.
+ *   - Do Not Disturb (settings.dnd, kept on the account): no cards, no sound, no invitations; others see "Focusing"
+ *     and can't invite. The switch is on the title's account bar, the lobby header and the top bar (game, Training).
  */
 (function () {
   "use strict";
@@ -15716,6 +15767,7 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
   const A = () => M2M.acct;
   const L = (M2M.lobby = {});
   const MAX = 200, GAP_MS = 2000, KEEP_MS = 7 * 86400000, SHOW = 100, STALE_MS = 12 * 60000, BEAT_MS = 5 * 60000, INV_MS = 10 * 60000;
+  const CALL_MS = 10 * 60000, CALL_GAP_MS = 5 * 60000, CARD_GAP_MS = 60000, QX = 120;
   const PHRASES = ["Anyone up for a game?", "Studying L19 now", "Quiz 4 review?", "Explain the bridge to value per share?", "Good luck tomorrow"];
   // round 1 (20 Nov): when nobody else is on, the quick phrases turn the board into a meet-up board
   const MEET = ["I'll be on tonight around 9", "On tomorrow afternoon", "Looking for a Quiz 4 partner", "Anyone want to play this weekend?", "Reply with a time that works"];
@@ -15726,6 +15778,7 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
   let fbx = null, myUid = null, here = {}, msgs = [], muted = false, lastSent = 0;
   let offHere = null, offInv = null, offMsgs = null, offMute = null, offConn = null, beatT = 0, pres = null, status = "";
   let scr = null, els = {}, invBox = null, shownInv = {};
+  let offCall = null, calls = {}, shownCall = {}, cardQ = [], lastCard = 0, lastInv = {}, myGameCode = "", replyTo = null;
   const fb = () => (A() && A()._fb ? A()._fb() : null);
   const ref = (p) => fbx.FB.ref(fbx.db, p);
   const myHandle = () => (A() ? A().handle() : "");
@@ -15742,7 +15795,7 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
   function doing() {
     const s = document.documentElement.dataset.screen;
     if (s === "lobby") return "lobby";
-    if (s === "training") return "training";
+    if (s === "training" || s === "train") return "training"; // the Training screen is "train" (it never matched before 30 Nov)
     if (s === "board" || s === "intro" || s === "close" || s === "online") return M2M.net && M2M.net.isOnline && (M2M.net.isOnline() || s === "online") ? "game" : "solo";
     return "around";
   }
@@ -15751,7 +15804,8 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
     const s = doing();
     if (!force && s === status) return;
     status = s;
-    fbx.FB.set(ref("lobby/here/" + myUid), { h: myHandle(), s, t: TS }).catch(() => {});
+    const v = { h: myHandle(), s, t: TS }; if (dnd()) v.d = true;
+    fbx.FB.set(ref("lobby/here/" + myUid), v).catch(() => {});
   }
   function start() {
     fbx = fb(); myUid = A().uid();
@@ -15760,7 +15814,9 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
     pres.remove().catch(() => {});
     offConn = fbx.FB.onValue(ref(".info/connected"), (s) => { if (s.val() === true) { status = ""; fbx.FB.onDisconnect(ref("lobby/here/" + myUid)).remove().catch(() => {}); writeHere(true); } });
     offHere = fbx.FB.onValue(ref("lobby/here"), (s) => { here = s.val() || {}; paintHere(); paintBadge(); }, () => {});
-    offInv = fbx.FB.onValue(ref("lobby/inv/" + myUid), (s) => showInvites(s.val() || {}), () => {});
+    offInv = fbx.FB.onValue(ref("lobby/inv/" + myUid), (s) => { lastInv = s.val() || {}; showInvites(lastInv); }, () => {});
+    offCall = fbx.FB.onValue(ref("lobby/call"), (s) => onCalls(s.val() || {}), () => {});
+    fbx.FB.onDisconnect(ref("lobby/call/" + myUid + "/g")).remove().catch(() => {});
     offMute = fbx.FB.onValue(ref("lobby/mute/" + myUid), (s) => { muted = s.val() === true; paintInput(); }, () => {});
     // the chat is read on every screen, so new posts can show on the title's badge (a player without a handle can't read it)
     firstLoad = true;
@@ -15769,8 +15825,10 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
     writeHere(true);
   }
   function stop() {
-    [offHere, offInv, offMute, offConn, offMsgs].forEach((f) => { try { if (f) f(); } catch (e) { /* closed */ } });
-    offHere = offInv = offMute = offConn = offMsgs = null;
+    [offHere, offInv, offMute, offConn, offMsgs, offCall].forEach((f) => { try { if (f) f(); } catch (e) { /* closed */ } });
+    offHere = offInv = offMute = offConn = offMsgs = offCall = null;
+    endGameCall();
+    calls = {}; shownCall = {}; cardQ = []; lastInv = {};
     clearInterval(beatT);
     if (fbx && myUid) fbx.FB.set(ref("lobby/here/" + myUid), null).catch(() => {});
     if (pres) { pres.cancel().catch(() => {}); pres = null; }
@@ -15786,7 +15844,7 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
     if (on && (!myUid || myUid !== a.uid())) { if (myUid) stop(); start(); }
     else if (!on && myUid) stop();
   }, 2500);
-  new MutationObserver(() => writeHere(false)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-screen"] });
+  new MutationObserver(() => { writeHere(false); gameCallWatch(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-screen"] });
 
   function others() {
     const now = Date.now();
@@ -15811,6 +15869,7 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
   function showInvites(v) {
     if (!invBox) { invBox = h("div.lob-invs", { "aria-live": "polite" }); document.body.appendChild(invBox); }
     const now = Date.now();
+    if (dnd()) return; // Do Not Disturb: invitations wait (and show when it's switched off, if still fresh)
     Object.keys(v).forEach((from) => {
       const inv = v[from];
       if (!inv || !inv.c || shownInv[from + inv.c]) return;
@@ -15828,17 +15887,167 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
       no.addEventListener("click", close);
       card.append(h("p.lob-inv-t", null, h("b", { text: inv.h }), " invites you to a game."), h("div.lob-inv-b", null, join, no));
       invBox.appendChild(card);
-      try { if (M2M.audio && M2M.audio.pop) M2M.audio.pop(); } catch (e) { /* sound is optional */ }
+      pop();
       setTimeout(() => { if (card.isConnected) card.remove(); }, INV_MS);
     });
   }
   async function invite(p, btn) {
+    if (p.d) { U.toast(p.h + " is focusing (Do Not Disturb). Try again later, or leave a note in the chat."); return; }
     if (btn) btn.disabled = true;
     try {
       const code = await M2M.net.hostFor(myHandle());
       await fbx.FB.set(ref("lobby/inv/" + p.uid + "/" + myUid), { h: myHandle(), c: code, t: TS });
       U.toast("Invitation sent to " + p.h + ". You're in your floor's lobby; start when they arrive.");
     } catch (e) { U.toast((e && e.message) || "Could not send the invitation."); if (btn) btn.disabled = false; }
+  }
+
+  // ---------------------------------------------------------------- Do Not Disturb (30 Nov)
+  const BELL = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.2a4.3 4.3 0 0 0-4.3 4.3v2.6L3.2 12h11.6l-1.5-2.9V6.5A4.3 4.3 0 0 0 9 2.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.2 14a1.9 1.9 0 0 0 3.6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="dnd-x" d="M3 3l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  function dnd() { return !!(M2M.settings && M2M.settings.dnd); }
+  L.dnd = dnd;
+  function pop() { if (dnd()) return; try { if (M2M.audio && M2M.audio.pop) M2M.audio.pop(); } catch (e) { /* sound is optional */ } }
+  L.setDnd = function (on) {
+    if (!M2M.settings) return;
+    M2M.settings.dnd = !!on;
+    try { U.store.set("m2m.settings.v2", M2M.settings); } catch (e) { /* private window */ }
+    try { if (A() && A().settingsChanged) A().settingsChanged(M2M.settings); } catch (e) { /* signed out */ }
+    writeHere(true);
+    paintDnd();
+    if (on) { if (invBox) invBox.querySelectorAll(".lob-inv").forEach((c) => c.remove()); cardQ = []; }
+    else { shownInv = {}; showInvites(lastInv); onCalls(calls); }
+    U.toast(on ? "Do Not Disturb is on: no game calls, questions or invitations until you switch it off." : "Notifications are on: you'll see game calls and questions from the lobby.");
+  };
+  /** the switch: a bell button; cls picks where it sits (the account bar, the lobby, the top bar) */
+  L.dndButton = function (cls, compact) {
+    const b = h("button." + (compact ? "iconbtn" : "btn") + ".dnd-sw" + (cls ? "." + cls : ""), { type: "button", html: '<span class="dnd-ico">' + BELL + "</span>" + (compact ? "" : '<span class="dnd-l"></span>') });
+    b.addEventListener("click", (e) => { e.stopPropagation(); L.setDnd(!dnd()); });
+    setTimeout(paintDnd, 0);
+    return b;
+  };
+  function paintDnd() {
+    const on = dnd();
+    document.querySelectorAll(".dnd-sw").forEach((b) => {
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", on ? "Do Not Disturb is on. Turn notifications back on." : "Notifications are on. Turn on Do Not Disturb.");
+      b.title = on ? "Do Not Disturb: on (no game calls, questions or invitations)" : "Notifications: on. Click for Do Not Disturb";
+      const l = b.querySelector(".dnd-l"); if (l) l.textContent = on ? "Do Not Disturb" : "Notifications on";
+    });
+  }
+  L.paintDnd = paintDnd;
+  // the top bar (games and Training) gets the compact switch next to the sound button
+  function mountTop() {
+    const sound = document.querySelector(".topbar .tb-sound");
+    if (sound && !document.querySelector(".topbar .dnd-sw")) sound.parentNode.insertBefore(L.dndButton("tb-dnd", true), sound);
+  }
+  setTimeout(mountTop, 0); setInterval(mountTop, 3000);
+
+  // ---------------------------------------------------------------- calls: a game wanted, a question asked (30 Nov)
+  const fresh = (c) => !!(c && c.t && Date.now() - c.t < CALL_MS);
+  function onCalls(v) {
+    calls = v || {};
+    const now = Date.now();
+    for (const u of Object.keys(calls)) for (const k of Object.keys(calls[u] || {})) {
+      const c = calls[u][k];
+      if (!c) continue;
+      if (now - (c.t || 0) > CALL_MS + 60000) { if (fbx) fbx.FB.set(ref("lobby/call/" + u + "/" + k), null).catch(() => {}); continue; } // stale: tidy up
+      if (u === myUid || !fresh(c)) continue;
+      const key = u + k + c.t;
+      if (shownCall[key]) continue;
+      shownCall[key] = true;
+      if (dnd()) continue; // Do Not Disturb: calls that arrive now are not saved up for later
+      cardQ.push({ key, u, k, c });
+    }
+    // a call that ended (the game started, or it was withdrawn): drop its card
+    if (invBox) invBox.querySelectorAll(".lob-call").forEach((card) => { const c = calls[card.dataset.u] && calls[card.dataset.u][card.dataset.k]; if (!c || String(c.t) !== card.dataset.t) card.remove(); });
+    cardQ = cardQ.filter((q) => { const c = calls[q.u] && calls[q.u][q.k]; return c && c.t === q.c.t; });
+    paintHere(); paintFeed();
+    pump();
+  }
+  function canCard() {
+    if (!myUid || dnd()) return false;
+    const d = doing();
+    return d === "around" || d === "solo" || d === "training";
+  }
+  function pump() {
+    if (!cardQ.length || !canCard() || inQuestion()) return;
+    if (Date.now() - lastCard < CARD_GAP_MS) return;
+    cardQ = cardQ.filter((q) => fresh(calls[q.u] && calls[q.u][q.k]));
+    const q = cardQ.pop(); // the newest first; older ones wait their turn (and expire)
+    if (!q) return;
+    lastCard = Date.now();
+    showCall(q);
+  }
+  setInterval(pump, 3000);
+  function showCall(q) {
+    if (!invBox) { invBox = h("div.lob-invs", { "aria-live": "polite" }); document.body.appendChild(invBox); }
+    const c = q.c, isGame = q.k === "g";
+    const card = h("div.lob-inv.lob-call" + (isGame ? ".game" : ".ask"), { role: "dialog", "aria-label": (isGame ? "Game call from " : "Question from ") + c.h, dataset: { u: q.u, k: q.k, t: String(c.t) } });
+    const go = h("button.btn.btn-primary", { type: "button", text: isGame ? "Join" : "Answer" });
+    const no = h("button.btn", { type: "button", text: "Not now" });
+    const quiet = h("button.btn.btn-quiet.lob-call-dnd", { type: "button", text: "Do Not Disturb" });
+    no.addEventListener("click", () => card.remove());
+    quiet.addEventListener("click", () => { card.remove(); L.setDnd(true); });
+    go.addEventListener("click", async () => {
+      go.disabled = true; card.remove();
+      if (isGame) { try { await M2M.net.joinFor(c.c, myHandle()); } catch (e) { U.toast((e && e.message) || "That game has already started or filled up."); } }
+      else { L.open(); L.reply(c.m); }
+    });
+    card.append(...[
+      h("p.lob-inv-t", null, h("b", { text: c.h }), isGame ? " wants a game. Join now and you'll play together." : " asked the class:"),
+      isGame ? null : h("blockquote.lob-call-q", { text: c.x }),
+      h("div.lob-inv-b", null, go, no, quiet)].filter(Boolean));
+    invBox.appendChild(card);
+    pop();
+    setTimeout(() => { if (card.isConnected) card.remove(); }, Math.max(15000, CALL_MS - (Date.now() - c.t)));
+  }
+  L.reply = function (id) {
+    const m = msgs.find((x) => x.id === id);
+    if (!m || !els.input) return;
+    replyTo = m;
+    paintReply();
+    if (!els.input.disabled) els.input.focus({ preventScroll: true });
+  };
+  function paintReply() {
+    if (!els.reply) return;
+    U.clear(els.reply);
+    els.reply.hidden = !replyTo;
+    if (!replyTo) return;
+    const x = h("button.lob-a", { type: "button", text: "Cancel", title: "Don't reply to this" });
+    x.addEventListener("click", () => { replyTo = null; paintReply(); });
+    els.reply.append(h("span", null, "Answering ", h("b", { text: replyTo.h }), ": " + clip(replyTo.x, 80)), x);
+  }
+  const clip = (t, n) => (t.length > n ? t.slice(0, n - 2) + "…" : t);
+
+  async function lookForGame() {
+    if (!fbx || !myUid) return;
+    const a = A();
+    if (!(a && a.verified && a.verified()) || muted) { U.toast(muted ? "You're muted in the lobby." : "Verify your Rice email to put out a game call."); return; }
+    const mine = calls[myUid] && calls[myUid].g;
+    if (fresh(mine)) { U.toast("Your game call is already out. Anyone who taps Join lands in your floor."); return; }
+    let code;
+    try { code = await M2M.net.hostFor(myHandle()); }
+    catch (e) { U.toast((e && e.message) || "Could not open a floor."); return; }
+    try {
+      await fbx.FB.update(ref("lobby"), { ["call/" + myUid + "/g"]: { h: myHandle(), c: code, t: TS }, ["clast/" + myUid + "/g"]: TS });
+      myGameCode = code;
+      U.toast("Game call sent: anyone who's around gets a Join card for the next 10 minutes. Start when they arrive.");
+      // a note in the chat too, so people who come by later see it (best effort: the 2-second rule may refuse it)
+      fbx.FB.update(ref("lobby"), { ["m/" + newId()]: { u: myUid, h: myHandle(), x: "Looking for a game: tap Join on my call, or invite me.", t: TS }, ["last/" + myUid]: TS }).catch(() => {});
+    } catch (e) {
+      U.toast("You can put out one game call every 5 minutes. Your floor is open: invite someone from the lobby list.");
+    }
+  }
+  function endGameCall() {
+    if (!myGameCode || !fbx || !myUid) { myGameCode = ""; return; }
+    myGameCode = "";
+    fbx.FB.set(ref("lobby/call/" + myUid + "/g"), null).catch(() => {});
+  }
+  // the call ends when this player's game starts or they leave their floor
+  function gameCallWatch() {
+    if (!myGameCode) return;
+    const s = document.documentElement.dataset.screen;
+    if (s === "board" || s === "intro" || (s !== "online" && s !== "close")) endGameCall();
   }
 
   // ---------------------------------------------------------------- the lobby screen
@@ -15853,27 +16062,36 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
     els.send = h("button.btn.btn-primary.lob-send", { type: "button", text: "Send" });
     els.note = h("p.lob-note");
     els.quick = h("div.lob-quick", { role: "group", "aria-label": "Quick messages" });
+    els.ask = h("button.btn.lob-askb", { type: "button", text: "Ask the class", title: "Post this as a question: players who are around get a card and can answer" });
+    els.lfg = h("button.btn.btn-primary.lob-lfg", { type: "button", text: "Looking for a game", title: "Open a friend game and call everyone who's around to join" });
+    els.reply = h("div.lob-reply", { hidden: true });
+    els.dnd = L.dndButton("lob-dnd");
     els.send.addEventListener("click", () => send(els.input.value));
+    els.ask.addEventListener("click", () => askClass(els.input.value));
+    els.lfg.addEventListener("click", () => lookForGame());
     els.input.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); send(els.input.value); } });
     els.input.addEventListener("keyup", (e) => e.stopPropagation());
     els.feed.addEventListener("click", (e) => {
       const b = e.target.closest("[data-lob]"); if (!b) return;
       const id = b.closest("li").dataset.id;
       if (b.dataset.lob === "del") remove(id);
+      else if (b.dataset.lob === "ans") L.reply(id);
       else if (b.dataset.lob === "rep") report(id, b);
     });
     els.who.addEventListener("click", (e) => {
+      const j = e.target.closest("[data-join]");
+      if (j) { const c = calls[j.dataset.join] && calls[j.dataset.join].g; if (fresh(c)) { j.disabled = true; M2M.net.joinFor(c.c, myHandle()).catch((er) => { j.disabled = false; U.toast((er && er.message) || "That game has already started or filled up."); }); } return; }
       const b = e.target.closest("[data-inv]"); if (!b) return;
       const p = others().find((x) => x.uid === b.dataset.inv); if (p) invite(p, b);
     });
     els.whoN = h("span.lob-n");
     scr.append(h("div.lob-wrap", null,
-      h("div.lob-top", null, back, h("p.eyebrow", null, h("span.slash", { text: "//" }), " study lobby")),
+      h("div.lob-top", null, back, h("p.eyebrow", null, h("span.slash", { text: "//" }), " study lobby"), els.dnd),
       h("h2.scr-h#lob-h", { text: "The study lobby" }),
       h("p.lob-sub", { text: "Find someone to study with, or ask the class. Messages are deleted after 7 days. Prof. Wang can delete posts and mute players." }),
       h("div.lob-grid", null,
-        h("section.lob-card.lob-side", { "aria-label": "Studying now" }, h("h3.lob-h3", null, "Studying now ", els.whoN), els.who),
-        h("section.lob-card.lob-main", { "aria-label": "Lobby chat" }, h("h3.lob-h3", { text: "Lobby chat" }), els.feed, els.quick, h("div.lob-row", null, els.input, els.send), els.note))));
+        h("section.lob-card.lob-side", { "aria-label": "Studying now" }, h("h3.lob-h3", null, "Studying now ", els.whoN), els.lfg, els.who),
+        h("section.lob-card.lob-main", { "aria-label": "Lobby chat" }, h("h3.lob-h3", { text: "Lobby chat" }), els.feed, els.quick, els.reply, h("div.lob-row", null, els.input, els.ask, els.send), els.note))));
     document.getElementById("screens").appendChild(scr);
   }
   L.open = function () {
@@ -15887,12 +16105,15 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
     M2M.topbar.show(false);
     M2M.panels.show(false);
     try { M2M.music.stop(0.4); } catch (e) { /* no audio yet */ }
-    paintFeed(); paintHere(); paintInput();
+    if (invBox) invBox.querySelectorAll(".lob-call").forEach((c) => c.remove()); // the lobby shows calls itself
+    paintFeed(); paintHere(); paintInput(); paintReply(); paintDnd();
     markSeen(); paintBadge();
     if (matchMedia("(pointer: fine)").matches) setTimeout(() => { if (!els.input.disabled) els.input.focus({ preventScroll: true }); }, 60);
   };
   const onLobby = () => document.documentElement.dataset.screen === "lobby";
-  const inQuestion = () => !!(M2M.clue && M2M.clue.isOpen && M2M.clue.isOpen());
+  // a question waiting for an answer (not its explanation: Training keeps a question open almost all the time, and a card
+  // may show once the answer is revealed, as the floor chat does)
+  const inQuestion = () => { try { if (!(M2M.clue && M2M.clue.isOpen && M2M.clue.isOpen())) return false; const d = M2M.clue.debug && M2M.clue.debug(); return !d || d.phase !== "done"; } catch (e) { return false; } };
 
   let firstLoad = true, cleaned = false, lastNote = 0;
   function onMsgs(v) {
@@ -15907,11 +16128,10 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
     paintFeed();
     if (onLobby()) markSeen();
     paintBadge();
-    // a new post: a soft pop, and off the lobby screen a short notice (never while a question is open, at most one a minute)
-    if (fresh && !inQuestion()) {
-      try { if (M2M.audio && M2M.audio.pop) M2M.audio.pop(); } catch (e) { /* sound is optional */ }
-      if (!onLobby() && now - lastNote > 60000) { lastNote = now; U.toast("Study lobby · " + newest.h + ": " + (newest.x.length > 70 ? newest.x.slice(0, 68) + "…" : newest.x)); }
-    }
+    // 30 Nov: plain chat no longer pops up a notice off the lobby screen (the badge counts it; questions and game calls
+    // get their own cards). On the lobby screen a new post still makes a soft pop.
+    if (fresh && onLobby()) pop();
+    void newest; void lastNote;
   }
   function paintFeed() {
     if (!els.feed) return;
@@ -15924,8 +16144,11 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
       const acts = h("span.lob-acts");
       if (mine || admin) acts.appendChild(h("button.lob-a", { type: "button", dataset: { lob: "del" }, text: "Delete", title: "Delete this message" }));
       if (!mine) acts.appendChild(h("button.lob-a", { type: "button", dataset: { lob: "rep" }, text: "Report", title: "Report this message to Prof. Wang" }));
-      els.feed.appendChild(h("li.lob-m" + (mine ? ".me" : ""), { dataset: { id: m.id } },
-        h("div.lob-mh", null, h("b.lob-who-h", { text: mine ? "You" : m.h }), h("time.lob-t", { text: when(m.t) }), acts),
+      if (m.q && !mine) acts.prepend(h("button.lob-a.lob-ans", { type: "button", dataset: { lob: "ans" }, text: "Answer", title: "Answer this question" }));
+      const to = m.r ? msgs.find((x) => x.id === m.r) : null;
+      els.feed.appendChild(h("li.lob-m" + (mine ? ".me" : "") + (m.q ? ".q" : ""), { dataset: { id: m.id } },
+        h("div.lob-mh", null, h("b.lob-who-h", { text: mine ? "You" : m.h }), m.q ? h("span.lob-qtag", { text: "Question" }) : null, h("time.lob-t", { text: when(m.t) }), acts),
+        m.r ? h("p.lob-re", { text: "↪ " + (to ? to.h + ": " + clip(to.x, 60) : "an earlier question") }) : null,
         h("p.lob-x", { text: m.x })));
     }
     if (atEnd || firstLoad) els.feed.scrollTop = els.feed.scrollHeight;
@@ -15948,9 +16171,16 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
       return;
     }
     for (const p of list) {
-      const inv = h("button.btn.lob-invb", { type: "button", dataset: { inv: p.uid }, text: "Invite", title: "Open a friend game and invite " + p.h });
-      if (p.s === "game") { inv.disabled = true; inv.title = p.h + " is in a game"; }
-      els.who.appendChild(h("li.lob-p", null, h("span.lob-dot." + (p.s || "around"), { "aria-hidden": "true" }), h("span.lob-ph", null, h("b", { text: p.h }), h("small", { text: DOING[p.s] || DOING.around })), inv));
+      const gc = calls[p.uid] && calls[p.uid].g;
+      let btn;
+      if (fresh(gc)) btn = h("button.btn.btn-primary.lob-invb.lob-joinb", { type: "button", dataset: { join: p.uid }, text: "Join", title: "Join " + p.h + "'s game" });
+      else {
+        btn = h("button.btn.lob-invb", { type: "button", dataset: { inv: p.uid }, text: "Invite", title: "Open a friend game and invite " + p.h });
+        if (p.d) { btn.disabled = true; btn.title = p.h + " is focusing (Do Not Disturb)"; }
+        else if (p.s === "game") { btn.disabled = true; btn.title = p.h + " is in a game"; }
+      }
+      const what = fresh(gc) ? "Looking for a game" : (DOING[p.s] || DOING.around) + (p.d ? " · Focusing" : "");
+      els.who.appendChild(h("li.lob-p" + (p.d ? ".dnd" : ""), null, h("span.lob-dot." + (fresh(gc) ? "call" : p.s || "around"), { "aria-hidden": "true" }), h("span.lob-ph", null, h("b", { text: p.h }), h("small", { text: what })), btn));
     }
   }
   let quickMeet = null;
@@ -15958,14 +16188,14 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
     if (!els.quick || quickMeet === meet) return;
     quickMeet = meet;
     U.clear(els.quick);
-    (meet ? MEET : PHRASES).forEach((t) => { const b = h("button.lob-q", { type: "button", text: t }); b.addEventListener("click", () => send(t)); els.quick.appendChild(b); });
+    (meet ? MEET : PHRASES).forEach((t) => { const b = h("button.lob-q", { type: "button", text: t }); b.addEventListener("click", () => (t === PHRASES[0] ? lookForGame() : send(t))); els.quick.appendChild(b); });
     paintInput();
   }
   function paintInput() {
     if (!els.input) return;
     const a = A();
     const can = !!(a && a.verified && a.verified()) && !muted;
-    els.input.disabled = els.send.disabled = !can;
+    els.input.disabled = els.send.disabled = els.ask.disabled = els.lfg.disabled = !can;
     els.quick.querySelectorAll("button").forEach((b) => { b.disabled = !can; });
     els.note.textContent = muted ? "You're muted in the lobby. You can still read and play." : !(a && a.verified && a.verified()) ? "Verify your Rice email to post. You can read in the meantime." : "Up to 200 characters. Be decent: this is your class.";
   }
@@ -15976,10 +16206,34 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
     if (wait > 0) { els.note.textContent = "One message every 2 seconds."; setTimeout(paintInput, wait); return; }
     lastSent = Date.now();
     els.input.value = "";
+    const m = { u: myUid, h: myHandle(), x: text, t: TS };
+    if (replyTo && msgs.some((x) => x.id === replyTo.id)) m.r = replyTo.id;
     try {
-      await fbx.FB.update(ref("lobby"), { ["m/" + newId()]: { u: myUid, h: myHandle(), x: text, t: TS }, ["last/" + myUid]: TS });
+      await fbx.FB.update(ref("lobby"), { ["m/" + newId()]: m, ["last/" + myUid]: TS });
+      replyTo = null; paintReply();
       paintInput();
     } catch (e) { els.note.textContent = muted ? "You're muted in the lobby." : "That message didn't send. Try again in a moment."; els.input.value = text; }
+  }
+  /** a question for the class: a message marked q, and a call so players who are around get an Answer card */
+  async function askClass(text) {
+    text = String(text || "").replace(/\s+/g, " ").trim().slice(0, MAX);
+    if (!fbx || els.input.disabled) return;
+    if (text.length < 8) { els.note.textContent = "Type your question first, then press Ask the class."; els.input.focus(); return; }
+    const wait = lastSent + GAP_MS - Date.now();
+    if (wait > 0) { els.note.textContent = "One message every 2 seconds."; setTimeout(paintInput, wait); return; }
+    lastSent = Date.now();
+    const id = newId();
+    els.input.value = "";
+    try {
+      await fbx.FB.update(ref("lobby"), {
+        ["m/" + id]: { u: myUid, h: myHandle(), x: text, t: TS, q: true }, ["last/" + myUid]: TS,
+        ["call/" + myUid + "/q"]: { h: myHandle(), m: id, x: clip(text, QX), t: TS }, ["clast/" + myUid + "/q"]: TS });
+      replyTo = null; paintReply();
+      els.note.textContent = "Asked. Players who are around get a card and can answer here.";
+    } catch (e) {
+      els.input.value = text;
+      els.note.textContent = muted ? "You're muted in the lobby." : "You can ask the class once every 5 minutes. Press Send to post it as a regular message.";
+    }
   }
   function remove(id) { if (fbx) fbx.FB.set(ref("lobby/m/" + id), null).catch(() => U.toast("Could not delete that message.")); }
   function report(id, btn) {
@@ -16028,7 +16282,7 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
     panel.append(h("div.dk-scroll", null, tbl));
   };
 
-  L.state = () => ({ on: !!myUid, here: others().map((p) => p.h + ":" + p.s), msgs: msgs.length, last: msgs.length ? msgs[msgs.length - 1].x : null, unread: unread(), meet: quickMeet === true, muted, status,
+  L.state = () => ({ dnd: dnd(), cards: invBox ? invBox.querySelectorAll(".lob-call").length : 0, queued: cardQ.length, calls: JSON.parse(JSON.stringify(calls)), replyTo: replyTo ? replyTo.id : null, on: !!myUid, here: others().map((p) => p.h + ":" + p.s), msgs: msgs.length, last: msgs.length ? msgs[msgs.length - 1].x : null, unread: unread(), meet: quickMeet === true, muted, status,
     canPost: !!(els.input && !els.input.disabled), invites: invBox ? invBox.querySelectorAll(".lob-inv").length : 0 });
 })();
 
@@ -19372,7 +19626,7 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
   "use strict";
   const M2M = window.M2M, U = M2M.U, h = U.h;
   const W = (M2M.whatsnew = {});
-  const VERSION = "2026-11-24"; // 24 Nov: L19 questions (L19 card marked fresh; Quiz 4 stays L15-L18); 20 Nov: online and solo games count for credit
+  const VERSION = "2026-11-30"; // 30 Nov: lobby calls and Do Not Disturb (fresh); 24 Nov: 24 Nov: L19 questions (L19 card marked fresh; Quiz 4 stays L15-L18); 20 Nov: online and solo games count for credit
   const KEY = "m2m-whatsnew";
   W.VERSION = VERSION;
 
@@ -19400,7 +19654,11 @@ window.M2M_NET = {"firebase": {"apiKey": "AIzaSyAEfetXfKfSTlmx_Db-E7SbWEb0Nj6Qj3
   /** the cards: what it is, what it's for when studying, and an optional Try it (returns false to keep the panel open) */
   function cards() {
     const list = [
-      { id: "quiz", icon: "quiz", fresh: true, name: "L19 is in: value per share",
+      { id: "calls", icon: "lobby", fresh: true, name: "Game calls, questions, and Do Not Disturb",
+        what: "In the Study lobby, Looking for a game calls everyone who's around: they get a Join card wherever they are in the game. Ask the class posts a question, and classmates get a card to answer it.",
+        use: "Finding a partner without waiting in the lobby, and getting unstuck on a question. Want to focus? Turn on Do Not Disturb with the bell (on the title, in the lobby, or at the top while you play): no cards, no invitations.",
+        tryLabel: "Open the lobby", tryIt: () => { if (M2M.lobby && M2M.acct && M2M.acct.signedIn()) M2M.lobby.open(); else if (M2M.acct) M2M.acct.open("signin"); } },
+      { id: "quiz", icon: "quiz", name: "L19 is in: value per share",
         what: "The L19 questions (from the value of the business to the value of a share) are in. Quiz 4 still covers L15–L18; the Final now covers L13–L19.",
         use: "Tick the L19 chip to drill it on its own, or press Final for everything since L13. My misses brings back the ones you got wrong.",
         tryLabel: "Set Final", tryIt: () => { clickTitle('[data-preset="final"]'); scrollTo(".presets"); } },
